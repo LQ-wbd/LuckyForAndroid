@@ -11,7 +11,6 @@
     <string name="dashboard_start">启动</string>
     <string name="dashboard_total_connections">全部连接</string>
     <string name="dashboard_active_connections">活跃连接</string>
-    <string name="dashboard_network">网络</string>
     <string name="dashboard_policy">策略</string>
     <string name="dashboard_rules">规则</string>
     <string name="dashboard_hosts">主机名</string>
@@ -418,7 +417,8 @@
     <string name="tools_sub_node_manage">编辑或删除单个节点</string>
     <string name="tool_group_manage">策略组管理</string>
     <string name="tools_sub_group_manage">编辑策略组类型、节点和测速参数</string>
-    <string name="tool_provider_manage">Provider 管理</string>
+    <string name="tool_provider_manage">外部资源管理</string>
+    <string name="tool_update_rules">更新规则集</string>
     <string name="tools_sub_provider_manage">增删改节点订阅与规则集</string>
     <string name="reset_auto_select">恢复自动选择</string>
     <string name="experimental_setting">实验功能</string>
@@ -430,7 +430,6 @@
     <string name="tools_hero_label">LUCKY · MIHOMO</string>
     <string name="tools_hero_running">%1$s · 运行中</string>
     <string name="tools_hero_stopped">未运行 · 点此选择配置</string>
-    <string name="tools_sub_providers">订阅与规则提供者</string>
     <string name="tools_sub_network_info">出口 IP · 本地网络 · DNS</string>
     <string name="tools_sub_kernel_status">版本 · 内存 · 连接</string>
     <string name="tools_sub_close_all">立刻断开所有连接</string>
@@ -453,9 +452,29 @@
     <string name="background_clear_summary">恢复默认背景</string>
     <string name="background_pick_failed">这张图片读不了，换一张 JPG 或 PNG 试试</string>
     <string name="feedback">反馈</string>
-    <string name="tools_sub_feedback">有问题或建议，点这里联系</string>
     <string name="tips_feedback">遇到问题或有建议，点下面的链接通过 Telegram 联系。反馈时请带上 Lucky 版本、手机型号与安卓版本、配置类型（订阅 / 文件）和复现步骤，最好附上截图或日志。不要发送节点密码、订阅链接、UUID 等隐私信息。</string>
     <string name="feedback_telegram">Telegram 反馈</string>
     <string name="feedback_url" translatable="false">https://t.me/AiMiPM_Bot</string>
-    <string name="tool_group_function">功能</string>
+    <string name="dashboard_running">运行中</string>
+    <string name="dashboard_not_running">未运行</string>
+    <string name="dashboard_upload">↑ 上行</string>
+    <string name="dashboard_download">↓ 下行</string>
+    <string name="dashboard_total_connections_format">全部 %1$d ›</string>
+    <string name="dashboard_total_format">共 %1$s</string>
+    <string name="dashboard_analysis">连接分析</string>
+    <string name="dashboard_mode_format">%1$s模式 ⇄</string>
+    <string name="tool_group_config">配置管理</string>
+    <string name="tool_group_maintenance">运行维护</string>
+    <string name="tool_group_diagnostics">诊断</string>
+    <string name="tools_sub_profiles_format">当前：%1$s · 点此切换/新建</string>
+    <string name="tools_sub_profiles_none">未选择配置 · 点此新建</string>
+    <string name="tools_feedback_entry">问题反馈 ›</string>
+    <string name="profile_info_title">配置信息</string>
+    <string name="profile_expire_format">到期 %1$s</string>
+    <string name="profile_expired">已到期</string>
+    <string name="profile_usage_format">已用 %1$s / 共 %2$s</string>
+    <string name="profile_updated_format">更新于 %1$s</string>
+    <string name="profile_local">本地配置</string>
+    <string name="profile_external">外部配置</string>
+    <string name="profile_subscription">订阅配置</string>
 </resources>

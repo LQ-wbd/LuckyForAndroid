@@ -16,9 +16,28 @@ class NodeManageDesign(
 
     var onNodeClick: ((Int) -> Unit)? = null
     var onAddClick: (() -> Unit)? = null
+    var onSecondaryClick: (() -> Unit)? = null
 
     init {
         sectionTitle(title ?: context.getString(R.string.tool_node_manage))
+    }
+
+    // Declared before message/list so it sits under the title, above the list.
+    private val secondaryButton = actionButton("") { onSecondaryClick?.invoke() }
+        .apply { visibility = android.view.View.GONE }
+
+    fun showSecondaryButton(text: String) {
+        secondaryButton.text = text
+        secondaryButton.visibility = android.view.View.VISIBLE
+    }
+
+    // Also declared before message/list: title → secondary → add → list.
+    private val addButton = actionButton("") { onAddClick?.invoke() }
+        .apply { visibility = android.view.View.GONE }
+
+    fun showAddButton(text: String) {
+        addButton.text = text
+        addButton.visibility = android.view.View.VISIBLE
     }
 
     private val message = bodyText()
@@ -29,14 +48,6 @@ class NodeManageDesign(
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
         column.addView(this)
-    }
-
-    private val addButton = actionButton("") { onAddClick?.invoke() }
-        .apply { visibility = android.view.View.GONE }
-
-    fun showAddButton(text: String) {
-        addButton.text = text
-        addButton.visibility = android.view.View.VISIBLE
     }
 
     fun showMessage(text: String) {
