@@ -4,17 +4,6 @@ import android.content.Context
 import java.io.File
 import java.util.UUID
 
-/**
- * User-added proxy-groups / proxy-providers / rule-providers for a
- * subscription (non-File) profile.
- *
- * Entries live outside imported/<uuid>/ (which is replaced wholesale on
- * every subscription update) in filesDir/overlay/<uuid>.yaml, formatted
- * as a mini config holding only the three sections, entries in canonical
- * two-space indent. ProfileProcessor merges them back into the freshly
- * downloaded config.yaml after each fetch, before validation, so nodes
- * keep updating from the subscription while user additions survive.
- */
 object ProfileOverlay {
     val SECTIONS = listOf("proxy-groups:", "proxy-providers:", "rule-providers:")
     private val MAP_SECTIONS = setOf("proxy-providers:", "rule-providers:")
@@ -39,11 +28,9 @@ object ProfileOverlay {
     fun entries(context: Context, uuid: UUID): List<Entry> =
         readRaw(context, uuid)?.let { parse(it) } ?: emptyList()
 
-    /** (section, name) pairs the user added themselves. */
     fun names(context: Context, uuid: UUID): Set<Pair<String, String>> =
         entries(context, uuid).map { it.section to it.name }.toSet()
 
-    /** Insert or replace one entry; [oldName] handles renames. */
     fun put(
         context: Context,
         uuid: UUID,
@@ -69,12 +56,6 @@ object ProfileOverlay {
         overlayFile(context, uuid).delete()
     }
 
-    /**
-     * Append every overlay entry at the end of its section in [yaml].
-     * A same-name entry already present (subscription-shipped or a stale
-     * merged copy) is removed first, so the user's version wins and no
-     * duplicate names reach the kernel.
-     */
     fun mergeInto(context: Context, uuid: UUID, yaml: String): String {
         var result = yaml
         for (entry in entries(context, uuid)) {
@@ -140,11 +121,8 @@ object ProfileOverlay {
             return "$base\n\n$section\n$text\n"
         }
         if (lines[range.first].trim() != section) {
-            // Inline section such as "proxy-groups: []": expand it.
             lines[range.first] = section
         }
-        // Match the indent of existing entries; overlay text is canonical
-        // two-space indent.
         val existing = entryRanges(lines, section).firstOrNull()
         val targetIndent = existing?.let {
             lines[it.first].takeWhile { c -> c == ' ' }.length
@@ -158,7 +136,6 @@ object ProfileOverlay {
         return result
     }
 
-    /** Line ranges [start, end) of entries in [section]. */
     private fun entryRanges(lines: List<String>, section: String): List<Pair<Int, Int>> {
         val range = sectionRange(lines, section) ?: return emptyList()
         if (range.first == range.last) return emptyList()
